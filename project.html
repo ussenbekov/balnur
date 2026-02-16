@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Жобам | Суименова Балнур Сериковна</title>
+    <style>
+      /* --- НЕГІЗГІ СТИЛЬДЕР --- */
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #050b18;
+        color: white;
+        line-height: 1.6;
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        padding: 20px;
+        background: #020712;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      nav a {
+        color: #00eaff;
+        text-decoration: none;
+        border: 1px solid #00eaff;
+        padding: 8px 18px;
+        border-radius: 25px;
+        transition: 0.3s;
+      }
+
+      nav a:hover,
+      nav a.active {
+        background: #00eaff;
+        color: #050b18;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 60px auto;
+        padding: 0 20px;
+      }
+
+      .section-title {
+        text-align: center;
+        color: #00eaff;
+        margin-bottom: 50px;
+        font-size: 2rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      /* ЖОБА КАРТОЧКАСЫ */
+      .project-item {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 30px;
+        border-radius: 25px;
+        border: 1px solid rgba(0, 234, 255, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        margin-bottom: 40px;
+        transition: 0.3s;
+      }
+
+      /* Сол жақ: Сурет стилі */
+      .project-image {
+        flex: 1;
+        max-width: 400px;
+        cursor: pointer; /* Басуға болатынын білдіреді */
+        overflow: hidden;
+        border-radius: 15px;
+      }
+
+      .project-image img {
+        width: 100%;
+        display: block;
+        border: 2px solid #00eaff;
+        transition: 0.3s;
+      }
+
+      .project-image:hover img {
+        transform: scale(1.05);
+        filter: brightness(1.2);
+      }
+
+      /* Оң жақ: Мәтін */
+      .project-text {
+        flex: 1;
+      }
+
+      .project-text h2 {
+        margin: 0 0 10px 0;
+        color: #00eaff;
+        font-size: 1.6rem;
+      }
+
+      .project-meta {
+        color: #6faecf;
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+        border-bottom: 1px solid rgba(0, 234, 255, 0.1);
+        padding-bottom: 10px;
+      }
+
+      .project-info {
+        font-size: 1.1rem;
+        color: #bfefff;
+      }
+
+      /* --- MODAL (ҮЛКЕЙТУ ЭФФЕКТІСІ) --- */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        padding-top: 60px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+      }
+
+      .modal-content {
+        margin: auto;
+        display: block;
+        max-width: 80%;
+        max-height: 80vh;
+        border: 3px solid #00eaff;
+        border-radius: 10px;
+        box-shadow: 0 0 30px rgba(0, 234, 255, 0.5);
+      }
+
+      .close {
+        position: absolute;
+        top: 20px;
+        right: 35px;
+        color: #00eaff;
+        font-size: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .close:hover {
+        color: white;
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px;
+        color: #6faecf;
+      }
+
+      /* Мобильді нұсқа */
+      @media (max-width: 800px) {
+        .project-item {
+          flex-direction: column;
+          text-align: center;
+        }
+        .project-image {
+          max-width: 100%;
+        }
+        .modal-content {
+          max-width: 95%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Басты бет</a>
+      <a href="about.html">Өзім туралы</a>
+      <a href="achievements.html">Жетістіктерім</a>
+      <a href="students.html">Шәкірттер</a>
+      <a href="project.html" class="active">Жобам</a>
+    </nav>
+
+    <main class="container">
+      <h1 class="section-title">Жобам</h1>
+
+      <div class="project-item">
+        <div class="project-image" onclick="openModal('images/project.jpg')">
+          <img src="images/project.jpg" alt="Мақала суреті" />
+        </div>
+
+        <div class="project-text">
+          <h2>«Тағылым» Республикалық ғылыми әдістемелік журнал</h2>
+          <div class="project-meta">№11(106) 2022 жыл</div>
+          <div class="project-info">ҚМЖ (Сахнамен жұмыс)</div>
+        </div>
+      </div>
+    </main>
+
+    <div id="imageModal" class="modal">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img class="modal-content" id="imgFull" />
+    </div>
+
+    <footer>© 2026 | Суименова Балнур Сериковна</footer>
+
+    <script>
+      function openModal(imageSrc) {
+        document.getElementById("imageModal").style.display = "block";
+        document.getElementById("imgFull").src = imageSrc;
+      }
+
+      function closeModal() {
+        document.getElementById("imageModal").style.display = "none";
+      }
+
+      // Экранның бос жерін (қара фонды) басқанда да жабылады
+      window.onclick = function (event) {
+        var modal = document.getElementById("imageModal");
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Өзім туралы | Суименова Балнур Сериковна</title>
+    <style>
+      /* --- НЕГІЗГІ СТИЛЬДЕР --- */
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #050b18;
+        color: white;
+        line-height: 1.6;
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        padding: 20px;
+        background: #020712;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      nav a {
+        color: #00eaff;
+        text-decoration: none;
+        border: 1px solid #00eaff;
+        padding: 8px 18px;
+        border-radius: 25px;
+        transition: 0.3s;
+        font-size: 0.9rem;
+      }
+
+      nav a:hover,
+      nav a.active {
+        background: #00eaff;
+        color: #050b18;
+        box-shadow: 0 0 10px #00eaff;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      /* ПРОФИЛЬ КАРТОЧКАСЫ */
+      .profile-card {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 40px;
+        border-radius: 30px;
+        border: 1px solid rgba(0, 234, 255, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        margin-bottom: 30px;
+      }
+
+      .my-photo {
+        width: 250px;
+        height: 320px;
+        object-fit: cover;
+        border-radius: 20px;
+        border: 2px solid #00eaff;
+      }
+
+      .profile-info h1 {
+        margin: 0;
+        font-size: 2.2rem;
+        color: #00eaff;
+      }
+
+      .personal-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .info-item strong {
+        color: #00eaff;
+      }
+
+      .skill-tag {
+        background: rgba(0, 234, 255, 0.1);
+        border: 1px solid #00eaff;
+        padding: 6px 14px;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        color: #00eaff;
+        margin-right: 5px;
+        display: inline-block;
+        margin-bottom: 5px;
+      }
+
+      /* БІЛІМ ЖӘНЕ ҚОСЫМША МӘЛІМЕТ */
+      .details-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 30px;
+        margin-top: 30px;
+      }
+
+      .detail-box {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 30px;
+        border-radius: 20px;
+        border-left: 4px solid #00eaff;
+      }
+
+      .detail-box h3 {
+        color: #00eaff;
+        margin-top: 0;
+        font-size: 1.3rem;
+      }
+
+      .timeline-item {
+        margin-bottom: 20px;
+        position: relative;
+        padding-left: 20px;
+        border-left: 2px solid rgba(0, 234, 255, 0.3);
+      }
+
+      .timeline-item .year {
+        font-weight: bold;
+        color: #00eaff;
+        display: block;
+      }
+
+      /* ДИПЛОМДАР МЕН СЕРТИФИКАТТАР (ДҰРЫСТАЛҒАН БӨЛІМ) */
+      .achievements-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .cert-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(0, 234, 255, 0.2);
+        border-radius: 15px;
+        padding: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+        text-align: center;
+      }
+
+      .cert-card:hover {
+        transform: translateY(-5px);
+        border-color: #00eaff;
+        background: rgba(0, 234, 255, 0.08);
+      }
+
+      .cert-card img {
+        width: 100%;
+        height: auto; /* Биіктігін автоматты қылдық, созылмау үшін */
+        max-height: 400px;
+        object-fit: contain; /* Сурет толық көрінуі үшін */
+        border-radius: 8px;
+        background: #000;
+      }
+
+      .cert-card p {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        color: #bfefff;
+      }
+
+      /* MODAL (ҮЛКЕЙТУ) */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        padding: 40px 0;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+      }
+
+      .modal-content {
+        margin: auto;
+        display: block;
+        max-width: 90%;
+        max-height: 85vh;
+        object-fit: contain;
+        border: 2px solid #00eaff;
+        box-shadow: 0 0 20px #00eaff;
+      }
+
+      .close {
+        position: absolute;
+        top: 20px;
+        right: 35px;
+        color: #00eaff;
+        font-size: 50px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px;
+        color: #6faecf;
+      }
+
+      @media (max-width: 850px) {
+        .profile-card,
+        .details-grid {
+          flex-direction: column;
+          grid-template-columns: 1fr;
+        }
+        .my-photo {
+          width: 100%;
+          height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Басты бет</a>
+      <a href="about.html" class="active">Өзім туралы</a>
+      <a href="achievements.html">Жетістіктерім</a>
+      <a href="students.html">Шәкірт жетістіктері</a>
+      <a href="project.html">Жобам</a>
+    </nav>
+
+    <main class="container">
+      <section class="profile-card">
+        <img src="images/balnur.jpg" alt="Балнур Сериковна" class="my-photo" />
+        <div class="profile-info">
+          <h1>Суименова Балнур Сериковна</h1>
+          <p style="color: #bfefff; font-size: 1.2rem">
+            Информатика пәнінің мұғалімі
+          </p>
+          <div class="personal-info-grid">
+            <div class="info-item">
+              <strong>Туған күні:</strong> 27.03.1988 ж.
+            </div>
+            <div class="info-item"><strong>Ұлты:</strong> Қазақ</div>
+            <div class="info-item">
+              <strong>Жұмыс орны:</strong> Кенен Әзірбаев №15 ОМ
+            </div>
+            <div class="info-item"><strong>Өтілі:</strong> 2 жыл</div>
+            <div class="info-item">
+              <strong>E-mail:</strong> Tematem733@gmail.com
+            </div>
+            <div class="info-item"><strong>Тел:</strong> +7707 613 97 36</div>
+          </div>
+          <div style="margin-top: 20px">
+            <span class="skill-tag">Еңбекқор</span>
+            <span class="skill-tag">Ұқыпты</span>
+            <span class="skill-tag">Жауапкершілікті</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="details-grid">
+        <div class="detail-box">
+          <h3>🎓 Білімі</h3>
+          <div class="timeline-item">
+            <span class="year">2008-2011 ж.ж.</span>
+            <strong>Алматы Үздіксіз Білім беру Университеті</strong>
+            <p>Информатика факультеті</p>
+          </div>
+          <div class="timeline-item">
+            <span class="year">2004-2007 ж.ж.</span>
+            <strong>Қоңырат кәсіп-өнер колледжі</strong>
+            <p>Информатика факультеті</p>
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <h3>🌍 Қосымша мәлімет</h3>
+          <p><strong>Тілдер:</strong> Қазақ, Орыс (еркін), Ағылшын (сөздік)</p>
+          <p><strong>Хобби:</strong> Кітап оқу, спорт</p>
+          <p><strong>Отбасы жағдайы:</strong> Тұрмыс құрған</p>
+        </div>
+      </section>
+
+      <h2 style="color: #00eaff; margin-top: 60px; text-align: center">
+        🏆 Дипломдар мен Сертификаттар
+      </h2>
+      <div class="achievements-grid">
+        <div class="cert-card" onclick="openModal('images/diplom.jpg')">
+          <img src="images/diplom.jpg" />
+        </div>
+        <div class="cert-card" onclick="openModal('images/cert1.jpg')">
+          <img src="images/cert1.jpg" />
+        </div>
+      </div>
+
+      <section
+        style="text-align: center; margin-top: 80px; padding-bottom: 40px"
+      >
+        <blockquote
+          style="
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #bfefff;
+            max-width: 800px;
+            margin: 0 auto;
+          "
+        >
+          "Адамның адамшылығы жақсы ұстаздан болады"
+          <cite
+            style="
+              display: block;
+              color: #00eaff;
+              margin-top: 10px;
+              font-style: normal;
+            "
+            >— Абай Құнанбаев</cite
+          >
+        </blockquote>
+      </section>
+    </main>
+
+    <div id="myModal" class="modal">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img class="modal-content" id="imgFull" />
+    </div>
+
+    <footer>© 2026 | Суименова Балнур Сериковна</footer>
+
+    <script>
+      function openModal(src) {
+        const modal = document.getElementById("myModal");
+        const modalImg = document.getElementById("imgFull");
+        modal.style.display = "flex"; // "block"-тан "flex"-ке өзгерттік, ортаға тұру үшін
+        modal.style.alignItems = "center";
+        modalImg.src = src;
+      }
+      function closeModal() {
+        document.getElementById("myModal").style.display = "none";
+      }
+      // Фонды басқанда жабылуы
+      window.onclick = function (event) {
+        const modal = document.getElementById("myModal");
+        if (event.target == modal) {
+          closeModal();
+        }
+      };
+    </script>
+  </body>
+</html>

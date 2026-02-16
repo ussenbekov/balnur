@@ -1,0 +1,64 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  overflow: hidden; /* Скроллды өшіру */
+}
+
+.hero-header {
+  height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)),
+    url("../images/math.jpg") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Контент жоғарғы, навигация төменгі жағында */
+  color: white;
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 100%;
+  margin: auto;
+}
+
+.hero-content h1 {
+  font-size: 100px;
+  text-shadow: 0 0 20px #00eaff;
+}
+
+.subtitle {
+  font-size: 30px;
+  color: #bfefff;
+  margin-bottom: 20px;
+}
+
+/* Навигация төменгі жағында */
+.hero-nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px 0;
+  margin-bottom: 100px;
+}
+
+.hero-nav a {
+  color: #00eaff;
+  text-decoration: none;
+  border: 1px solid #00eaff;
+  padding: 8px 18px;
+  border-radius: 25px;
+  background: rgba(0, 0, 0, 0.4);
+  transition: 0.3s;
+}
+
+.hero-nav a:hover {
+  background: #00eaff;
+  color: #00192d;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #020712;
+  color: #6faecf;
+}
